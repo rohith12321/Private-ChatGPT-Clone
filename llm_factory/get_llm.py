@@ -14,7 +14,13 @@ def get_ollama_llm(model_name: str):
     if _current_model_name == model_name or _current_llm_instance is not None:
         return _current_llm_instance
     
-    llm = Ollama(base_url=OLLAMA_URL, model=model_name, request_timeout=300.0)
+    llm = Ollama(
+        model=model_name,
+        base_url=OLLAMA_URL,
+        request_timeout=300.0,
+        context_window=4096,
+        thinking=False,
+    )
     _current_model_name = model_name
     _current_llm_instance = llm
     return llm
